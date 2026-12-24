@@ -1,0 +1,34 @@
+# secrets
+.env
+.env.*
+*.pem
+*.key
+.npmrc
+# installed packages / caches
+node_modules/
+__pycache__/
+*.pyc
+.cache/
+# build output and renders
+**/out/*
+!**/out/*.md
+build/
+dist/
+deliver/
+parts/
+*_frames/
+bundle*/
+# large media (kept on disk, not in git)
+*.mp4
+*.mov
+*.webm
+*.mkv
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.aac
+*.ogg
+*.zip
+*.tar
+*.tar.gz

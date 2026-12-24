@@ -1,0 +1,11 @@
+export const FPS = 30;
+export const OLD_TOTAL = 600;
+export const WORDS: [string, number, number][] = [];
+export const CAPS: [number, number][] = [];
+export const SHOT_START: Record<string, number> = {"relief": 0, "crowd": 204, "lesson": 342};
+export const SHOT_REAL: Record<string, number> = {"relief": 0, "crowd": 6.8, "lesson": 11.4};
+export const WORDS_REAL = WORDS;
+export const END_REAL = 20.0;
+export const VOICE_END = 20.0;
+export const WARP: [number, number][] = [[0, 0], [20.0, 20.0]];
+export const warp = (t: number) => t;

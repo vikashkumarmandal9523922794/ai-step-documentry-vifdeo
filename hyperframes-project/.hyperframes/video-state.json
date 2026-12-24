@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "historyId": "79674df7-827f-4d66-bf1b-d8fa93c0c445",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "AGENTS.md": {
+      "hash": "7aceedd0bf70429a92b51b3574c17287dd1fad5cf5f820bf4bf2807ba6f44fd8",
+      "content": "/root/.cache/hyperframes/history/79674df7-827f-4d66-bf1b-d8fa93c0c445/blobs/7a/7aceedd0bf70429a92b51b3574c17287dd1fad5cf5f820bf4bf2807ba6f44fd8"
+    },
+    "CLAUDE.md": {
+      "hash": "90a2f8510f7b1bd050abdcb843fd702e4618d17ee3209b92e0406c9c5330b1bc",
+      "content": "/root/.cache/hyperframes/history/79674df7-827f-4d66-bf1b-d8fa93c0c445/blobs/90/90a2f8510f7b1bd050abdcb843fd702e4618d17ee3209b92e0406c9c5330b1bc"
+    },
+    "hyperframes.json": {
+      "hash": "53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50",
+      "content": "/root/.cache/hyperframes/history/79674df7-827f-4d66-bf1b-d8fa93c0c445/blobs/53/53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50"
+    },
+    "index.html": {
+      "hash": "bb26a8f483c4b8ed34f95e1a3fd8bd97e06440351dcb1c24c71d2abdbb1a1d15",
+      "content": "/root/.cache/hyperframes/history/79674df7-827f-4d66-bf1b-d8fa93c0c445/blobs/bb/bb26a8f483c4b8ed34f95e1a3fd8bd97e06440351dcb1c24c71d2abdbb1a1d15"
+    },
+    "meta.json": {
+      "hash": "6e4ee477ecc8ac6150f41fcdede40f047c6223f8e405f9d1299d3a9720e76ed4",
+      "content": "/root/.cache/hyperframes/history/79674df7-827f-4d66-bf1b-d8fa93c0c445/blobs/6e/6e4ee477ecc8ac6150f41fcdede40f047c6223f8e405f9d1299d3a9720e76ed4"
+    },
+    "package.json": {
+      "hash": "12595dc968a02c804a59fa88e75725ab6f16f8f543ff73de327a3757d30df170",
+      "content": "/root/.cache/hyperframes/history/79674df7-827f-4d66-bf1b-d8fa93c0c445/blobs/12/12595dc968a02c804a59fa88e75725ab6f16f8f543ff73de327a3757d30df170"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "0f805c67-f0f4-4683-a19f-3a79255d041f",
+      "completedAt": 1797740621408,
+      "output": "/home/user/ai-video-editor/hyperframes-project/out/test.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
+}

@@ -1,0 +1,9 @@
+@font-face{font-family:Mukta;src:url(../../assets/fonts/Mukta-ExtraBold.ttf);font-weight:800}
+@font-face{font-family:Oswald;src:url(../../assets/fonts/Oswald.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1280px;height:720px;overflow:hidden;position:relative;background:#120d0a}
+.abs{position:absolute}
+.hi{font-family:Mukta;font-weight:800;line-height:1}
+.num{font-family:Oswald;font-weight:700;line-height:1}
+.stamp{white-space:nowrap;font-family:Oswald;font-weight:700;color:#c0281c;border:8px solid #c0281c;border-radius:10px;padding:4px 18px;letter-spacing:3px;opacity:.92}
+.brand{right:26px;top:20px;font-family:Oswald;font-weight:700;font-size:30px;letter-spacing:8px;color:rgba(255,235,190,.85)}
