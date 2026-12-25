@@ -16,6 +16,7 @@ import {B15, B15_TOTAL} from './alb/B15';
 import {P2 as AP2, P2_TOTAL as AP2_TOTAL} from './alb/P2';
 import {P3 as AP3, P3_TOTAL as AP3_TOTAL} from './alb/P3';
 import {P4 as AP4, P4_TOTAL as AP4_TOTAL} from './alb/P4';
+import {P5 as AP5, P5_TOTAL as AP5_TOTAL} from './alb/P5';
 export const Root = () => (<>
   <Composition id="Video" component={Video} durationInFrames={TOTAL} fps={30} width={1920} height={1080} />
   <Composition id="Preview" component={Video} durationInFrames={TOTAL} fps={30} width={960} height={540} />
@@ -34,4 +35,5 @@ export const Root = () => (<>
   <Composition id="AP2" component={AP2} durationInFrames={AP2_TOTAL} fps={30} width={1920} height={1080} />
   <Composition id="AP3" component={AP3} durationInFrames={AP3_TOTAL} fps={30} width={1920} height={1080} />
   <Composition id="AP4" component={AP4} durationInFrames={AP4_TOTAL} fps={30} width={1920} height={1080} />
+  <Composition id="AP5" component={AP5} durationInFrames={AP5_TOTAL} fps={30} width={1920} height={1080} />
 </>);
