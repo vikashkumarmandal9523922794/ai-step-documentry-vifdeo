@@ -35,13 +35,13 @@ env = ma(np.abs(V).max(1), int(0.2 * SR)); sp = np.clip(env / (vr * 0.45), 0, 1)
 spk = np.clip(ma(ma(sp, int(0.5 * SR)), int(0.3 * SR)) * 1.4, 0, 1)
 CUES = [
   ('Audionautix_-_High_Tension_1.mp3', 80.0, 508.6, 539.8, -30, 6, 0.4, 0.6),
-  ('Classical_Lullaby_-_Dark_Ambient_Tension.mp3', 120.0, 539.6, 555.9, -28, 7, 0.5, 0.5),
+  ('Classical_Lullaby_-_Dark_Ambient_Tension.mp3', 20.0, 539.6, 555.9, -28, 7, 0.5, 0.5),
   ('Aakash_Gandhi_-_Eyes_of_Glory.mp3', 0.0, 555.7, 564.0, -26, 6, 0.3, 1.5),
 ]
 M = np.zeros((n, 2))
 for f, off, a, b, lev, sw, fi, fo in CUES:
     x = load(MU + f); i0 = int(off * SR); L = S(b) - S(a); seg = x[i0:i0 + L]
-    seg = np.pad(seg, ((0, L - len(seg)), (0, 0)))
+    while len(seg) < L: seg = np.concatenate([seg, x[:L - len(seg)]])   # loop a short track, never pad with silence
     seg = seg / rms(seg[np.abs(seg).max(1) > 1e-3]) * vr
     g = 10 ** ((lev + sw * (1 - spk[S(a):S(b)])) / 20)
     e = np.ones(L); k = int(fi * SR); e[:k] = np.linspace(0, 1, k) ** 2; k = int(fo * SR); e[-k:] *= np.linspace(1, 0, k) ** 1.5

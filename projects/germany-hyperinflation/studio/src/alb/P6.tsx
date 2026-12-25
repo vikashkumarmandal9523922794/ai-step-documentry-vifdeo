@@ -136,7 +136,7 @@ const Wound: React.FC<{a: number}> = ({a}) => { const f = useCurrentFrame(); con
 
 /* 9 - remember Albania: three flashes */
 const Remember: React.FC<{a: number}> = ({a}) => { const f = useCurrentFrame(); const l = L(a);
-  const P: [string, number][] = [['alb/flow/p4_knock2.mp4', 4.4], ['alb/flow/p4_bankdoor.mp4', 5.0], ['alb/flow/boat_people.mp4', 2.0]];
+  const P: [string, number][] = [['alb/flow/signing.mp4', 1.5], ['alb/flow/p4_bankdoor.mp4', 5.0], ['alb/flow/boat_people.mp4', 2.0]];
   return <AbsoluteFill style={{background: '#000'}}>{P.map(([src, from], i) => <Sequence key={src} from={i * 26} durationInFrames={i === 2 ? 40 : 26}><Clip src={src} from={from} fx="grayscale(1) contrast(1.2)" /></Sequence>)}
     <AbsoluteFill style={{background: 'radial-gradient(ellipse, transparent 40%, rgba(0,0,0,.7))'}} />
     <Big at={l(556.1)} text="REMEMBER ALBANIA" y={470} size={110} /></AbsoluteFill>; };
@@ -156,7 +156,7 @@ export const P6: React.FC = () => {
     <Seg a={518.3} b={525.2}><Reel r={12.5} src="alb/reelp3.mp4" /><AbsoluteFill style={{background: 'rgba(0,0,0,.25)'}} /><Rule n={2} at={L(518.3)(518.5)} dark={false} /><Big at={L(518.3)(521.0)} text="MONEY FROM NEW PEOPLE = A CHAIN, NOT INCOME" y={900} size={60} /></Seg>
     <Seg a={525.2} b={533.0}><R3 a={525.2} /></Seg>
     <Seg a={533.0} b={539.7}><R4 a={533.0} /></Seg>
-    <Seg a={539.7} b={542.6}><Reel r={0} /><Big at={L(539.7)(540.0)} text="ILIR NEVER GOT HIS HOUSE BACK" y={900} size={72} /></Seg>
+    <Seg a={539.7} b={542.6}><Clip src="alb/flow/p4_knock2.mp4" from={4.2} rate={0.6} fx="saturate(.8) brightness(.92)" /><Big at={L(539.7)(540.0)} text="ILIR NEVER GOT HIS HOUSE BACK" y={900} size={72} /></Seg>
     <Seg a={542.6} b={550.5}><Wound a={542.6} /></Seg>
     <Seg a={550.5} b={555.8}><Reel r={3.2} /><Chip text="NEXT TIME A MESSAGE LIKE THIS COMES…" at={L(550.5)(550.8)} x={90} y={90} size={44} /></Seg>
     <Seg a={555.8} b={558.6}><Remember a={555.8} /></Seg>
