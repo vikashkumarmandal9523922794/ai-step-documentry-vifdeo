@@ -140,14 +140,14 @@ const msg = card('msg', 1024, 560, (g) => { g.fillStyle = '#111'; g.beginPath();
 const you = card('you', 512, 300, (g) => { g.fillStyle = '#f2b234'; g.beginPath(); g.roundRect(10, 10, 492, 280, 40); g.fill(); g.lineWidth = 14; g.strokeStyle = '#241726'; g.stroke();
   g.fillStyle = '#241726'; g.font = `900 170px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('YOU?', 256, 160); });
 const PhoneMsg: React.FC<{t: number; cam: THREE.Vector3}> = ({t, cam}) => <group>
-  <Bill p={[-16.0, 1.75, 2.0]} cam={cam} tex={msg} w={1.0} h={0.55} k={pop((t - 0.8) / 0.5)} />
+  <Bill p={[-16.05, 1.45, 1.95]} cam={cam} tex={msg} w={0.62} h={0.34} k={pop((t - 0.8) / 0.5)} />
   <pointLight position={[-16.3, 1.3, 1.9]} intensity={2.2} distance={2.5} color="#9fe8d0" />
 </group>;
 const Queue: React.FC<{t: number; cam: THREE.Vector3}> = ({t, cam}) => <group>
   <Sg p={[23, 2.4, 0.14]} w={3.0} h={0.62} tex={sign('CHIT FUND OFFICE', '#7a2f1c', '#fbf3e0', 2048, 420, 170)} />
   <Sg p={[23, 1.6, 0.16]} w={2.0} h={0.5} tex={sign('DOUBLE YOUR MONEY', '#2f6f73', '#fbf3e0', 2048, 512, 200)} />
-  <mesh position={[20.6, 0.02, 4.4]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[0.42, 40]} /><meshBasicMaterial color="#ffd46a" transparent opacity={0.55 + 0.25 * Math.sin(t * 5)} toneMapped={false} /></mesh>
-  <Bill p={[20.6, 1.5, 4.4]} cam={cam} tex={you} w={0.75} h={0.44} k={pop((t - 0.6) / 0.5)} />
+  <mesh position={[23, 0.02, 5.6]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[0.42, 40]} /><meshBasicMaterial color="#ffd46a" transparent opacity={0.55 + 0.25 * Math.sin(t * 5)} toneMapped={false} /></mesh>
+  <Bill p={[23, 1.45, 5.6]} cam={cam} tex={you} w={0.62} h={0.36} k={pop((t - 0.6) / 0.5)} />
 </group>;
 
 export const SetBefore: React.FC<P> = ({f, st, cam, tod}) => {
