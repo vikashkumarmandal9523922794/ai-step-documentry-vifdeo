@@ -1,0 +1,5 @@
+out/
+engine/eng/fr*/
+engine/eng/st/
+engine/eng/s_*.mp4
+engine/eng/*.log

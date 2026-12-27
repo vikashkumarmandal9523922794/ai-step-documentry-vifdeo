@@ -1,0 +1,14 @@
+import { cast, A, cls } from './kit.js';
+import './cast2.js';
+import { drive } from './web/extra3.js';
+Object.assign(cast, {
+  govinda: { body: 'vest', color: '#f4efe2', color2: '#a8a294', pants: '#e9dcc0', hair: 'short', hat: 'turban', hatColor: '#d8402c', mustache: 1, seed: 41 },
+  hartley: { body: 'saree', color: '#2b2838', color2: '#6a6480', hair: 'bun', hairColor: '#cfc9d6', glasses: 1, seed: 42 },
+  lagaan: { body: 'coat', color: '#5a7a4a', color2: '#e9e2c8', hair: 'short', hat: 'turban', hatColor: '#e4b93c', mustache: 1, fat: .4, seed: 43 },
+});
+const shots = [], S = (name, dur, o) => shots.push({ g: 'full', name, dur, abs: 0, mood: 'din', focus: [0, 0, 0], shadowR: 11, dof: .3, ...o });
+const T = 6, a = -5, b = 1.4, train = [{ kind: 'loco', at: [a, .0, -2.7], move: drive(a, b, T) }, ...[1, 2, 3].map(i => ({ kind: 'coach', col: ['#8a3a2a', '#24508a', '#8a3a2a'][i - 1], at: [a - .4 - i * 4.7, 0, -2.7], move: drive(a, b, T, -.4 - i * 4.7) }))];
+S('train', T, { set: 'station', mood: 'subah', shadowR: 14, cam: cls([[4.6, 1.7, 6.6], [.2, 2.0, -2.6]], [[3.4, 1.9, 7.4], [.2, 2.0, -2.6]]), props: [{ kind: 'track', at: [0, 0, -2.7] }, ...train], actors: [A('hin1', -3.6, .3, { back: 1, pose: 'up' }), A('hin3', -2.3, .5, { back: 1 }), A('hin4', 2.3, .2, { face: 'shock', pose: 'up', turn: -.4, q: .8 }), A('mus1', 3.5, -.3, { face: 'laugh', pose: 'raise', turn: -.5 }), A('gora', -.7, .0, { face: 'smug', pose: 'hips', turn: .3, q: .8 }), A('saab', .6, -.2, { face: 'grin', pose: 'explain', q: .8 })], fx: [{ kind: 'petals', col: '#ffb52e' }] });
+S('lagaan', 5, { set: 'sookha', mood: 'din', cam: cls([[1.6, 1.5, 4.8], [0, 1.35, 0]], [[.5, 1.45, 4.1], [0, 1.35, 0]]), actors: [A('govinda', -.85, 0, { face: 'sad', pose: 'pray', turn: .45, q: 1 }), A('lagaan', .85, 0, { face: 'smug', pose: 'point', turn: -.45, q: 1 }), A('sipahi', 2.3, -1.3, { face: 'normal', pose: 'fold', turn: -.4, q: .8 })], props: [{ kind: 'sign', at: [0, 0, 0], make: W => new W.THREE.Group() }] });
+S('london', 5, { set: 'kamra', setOpts: { wall: '#6d7fa8' }, mood: 'shaam', moodOpts: { sunI: 1.9, bloom: .2, puppet: '#ffeedd' }, cam: cls([[-1.4, 1.6, 4.4], [0, 1.25, -.4]], [[-.3, 1.5, 3.7], [0, 1.3, -.4]]), props: [{ kind: 'table', at: [0, 0, .1], w: 2.4, d: .8, cloth: '#7a2f3f' }, { kind: 'paper', text: 'RAILWAY\nSHARE\n£100', at: [-.75, 1.42, .3], w: .62, h: .72, rot: .2 }, { at: [.55, .87, .15], make: W => { const g = new W.THREE.Group(); [[0, 6], [.3, 9], [.58, 4]].forEach(([x, n]) => { for (let i = 0; i < n; i++) g.add(W.mesh(new W.THREE.CylinderGeometry(.12, .12, .045, 18), W.mat('#f0c23c'), x, .03 + i * .05, 0, { ink: .012 })); }); return g; } }], actors: [A('hartley', 0, -.75, { face: 'happy', pose: 'explain', q: 1 })] });
+export default { fps: 30, captions: false, amp: [], q: .6, cast, sizes: { full: [1600, 900] }, shots };
