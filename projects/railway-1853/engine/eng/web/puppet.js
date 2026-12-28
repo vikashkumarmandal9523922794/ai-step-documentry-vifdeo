@@ -1,7 +1,7 @@
 // 2D cartoon puppet: drawn on a canvas, placed as a flat card in the 3D world.
 // Canvas is 1536x1536, the feet stand at y=1490, 1 unit = 1 px.
 export const PW = 1536, PH = 1536, FOOT = 1490;
-const INK = '#1d1420', T = Math.PI * 2, HD = 205;           // HD = head radius
+const INK = '#2a1a17', T = Math.PI * 2, HD = 205;           // HD = head radius
 const lerp = (a, b, k) => a + (b - a) * k;
 export const shade = (hex, k) => { const n = parseInt(hex.slice(1), 16); const f = c => Math.max(0, Math.min(255, Math.round(k < 0 ? c * (1 + k) : c + (255 - c) * k))); return `rgb(${f(n >> 16)},${f(n >> 8 & 255)},${f(n & 255)})`; };
 
@@ -29,10 +29,10 @@ function ball(c, x, y, rx, ry, col, dark, lw) {
   c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, T); c.fillStyle = col; c.fill();
   c.save(); c.clip(); const g = c.createRadialGradient(x - rx * .3, y - ry * .35, rx * .25, x - rx * .1, y - ry * .1, rx * 1.3);
   g.addColorStop(0, 'rgba(255,255,255,.0)'); g.addColorStop(.62, 'rgba(0,0,0,0)'); g.addColorStop(1, dark); c.fillStyle = g; c.fillRect(x - rx, y - ry, rx * 2, ry * 2); c.restore();
-  c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, T); c.lineWidth = lw; c.strokeStyle = INK; c.stroke();
+  c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, T); c.lineWidth = lw * .42; c.strokeStyle = INK; c.stroke();
 }
-const stroke = (c, lw, col = INK) => { c.lineWidth = lw; c.strokeStyle = col; c.lineCap = c.lineJoin = 'round'; c.stroke(); };
-function limb(c, pts, w, col) { c.beginPath(); c.moveTo(...pts[0]); c.quadraticCurveTo(...pts[1], ...pts[2]); stroke(c, w + 12); if (col) { c.beginPath(); c.moveTo(...pts[0]); c.quadraticCurveTo(...pts[1], ...pts[2]); stroke(c, w, col); } }
+const stroke = (c, lw, col = INK) => { c.lineWidth = col === INK && lw < 26 ? lw * .42 : lw; c.strokeStyle = col; c.lineCap = c.lineJoin = 'round'; c.stroke(); };
+function limb(c, pts, w, col) { c.beginPath(); c.moveTo(...pts[0]); c.quadraticCurveTo(...pts[1], ...pts[2]); stroke(c, w + 27); if (col) { c.beginPath(); c.moveTo(...pts[0]); c.quadraticCurveTo(...pts[1], ...pts[2]); stroke(c, w + 17, col); } }
 
 // who: { skin, body:'kurta|hoodie|vest|coat|saree|shirt', color, color2, legs, hair:'bowl|short|bald|bun|long|curly', hairColor, hat:'cap|topi|turban|helmet|police|straw', hatColor, beard:0..1, mustache, glasses, fat, kid }
 // s: { pose, face, talk:0..1, look:[x,y], turn:-1..1, back, walk:phase|null, t, hold, swing }
@@ -46,7 +46,7 @@ export function drawPuppet(c, who, s) {
   c.save(); if (s.lean) { c.translate(cx, FOOT); c.rotate(s.lean); c.translate(-cx, -FOOT); }
   if (s.squash) { c.translate(cx, FOOT); c.scale(1 + s.squash * .5, 1 - s.squash); c.translate(-cx, -FOOT); }
   // legs
-  const legC = who.legs || limbC, robe = who.body === 'saree' || who.body === 'kurta' || who.body === 'coat';
+  const legC = who.legs || ({ vest: who.pants, shirt: who.pants, kurta: '#e2d6bd', coat: shade(col, -.45), saree: shade(col, -.3) })[who.body] || limbC, robe = who.body === 'saree' || who.body === 'kurta' || who.body === 'coat';
   for (const sd of [-1, 1]) {
     const a = w != null ? Math.sin(w + (sd > 0 ? Math.PI : 0)) * .55 : 0, hx = cx + sd * (52 + fat * 22), lift = w != null ? Math.max(0, Math.cos(w + (sd > 0 ? Math.PI : 0))) * 55 : 0;
     const fx = sit ? hx + sd * 10 : hx + Math.sin(a) * 210, fy = FOOT - 14 - lift, dir = s.dir || (turn >= 0 ? 1 : -1);
@@ -59,12 +59,12 @@ export function drawPuppet(c, who, s) {
     if (s.swing != null && k === 'R') { a1 = lerp(2.15, 1.2, s.swing); a2 = lerp(.45, .1, s.swing); } if (s.swing != null && k === 'L') { a1 = .9; a2 = .55; }
     a1 += Math.sin(t * 2.1 + sd) * .025; const sx = cx + sd * (bw * .66), sy = topY + 92;
     const ex = sx + sd * Math.sin(a1) * armL, ey = sy + Math.cos(a1) * armL, hx = ex + sd * Math.sin(a1 + a2) * armL, hy = ey + Math.cos(a1 + a2) * armL;
-    c.beginPath(); c.moveTo(sx, sy); c.lineTo(ex, ey); c.lineTo(hx, hy); stroke(c, 34); const sl = who.sleeve || (who.body === 'vest' || who.body === 'shirt' ? null : col);
-    if (sl) { c.beginPath(); c.moveTo(sx, sy); c.lineTo(ex, ey); c.lineTo(lerp(ex, hx, .8), lerp(ey, hy, .8)); stroke(c, 20, shade(sl.startsWith('#') ? sl : '#888888', -.12)); }
+    c.beginPath(); c.moveTo(sx, sy); c.lineTo(ex, ey); c.lineTo(hx, hy); stroke(c, 50); const sl = who.sleeve || (who.body === 'vest' ? skin : col);
+    if (sl) { c.beginPath(); c.moveTo(sx, sy); c.lineTo(ex, ey); c.lineTo(lerp(ex, hx, .97), lerp(ey, hy, .97)); stroke(c, 40, shade(sl.startsWith('#') ? sl : '#888888', -.06)); }
     hand[k] = [hx, hy, a1 + a2, sd];
   };
   const front = s.back ? [] : ['cry', 'think', 'fold', 'carry', 'talk', 'explain', 'laugh', 'pray', 'hold', 'aim', 'bow', 'write'].includes(s.pose) ? ['L', 'R'] : s.swing != null || s.hold ? ['R'] : [];
-  const doHand = k => { const [x, y, a, sd] = hand[k]; if (s.hold && k === (s.holdL ? 'L' : 'R')) heldItem(c, s.hold, x, y, a, sd, t, s.swing, s); c.beginPath(); c.arc(x, y, 27, 0, T); c.fillStyle = who.glove || skin; c.fill(); stroke(c, 11); };
+  const doHand = k => { const [x, y, a, sd] = hand[k]; if (s.hold && k === (s.holdL ? 'L' : 'R')) heldItem(c, s.hold, x, y, a, sd, t, s.swing, s); c.beginPath(); c.arc(x, y, 31, 0, T); c.fillStyle = who.glove || skin; c.fill(); stroke(c, 11); };
   for (const k of ['L', 'R']) if (!front.includes(k)) { arm(k); doHand(k); }
   // body
   const hem = robe ? 78 : 0, bot = hipY + 12 + (sit ? Math.min(hem, 40) : hem), flare = who.body === 'saree' ? 42 : robe ? 24 : 0;
@@ -77,7 +77,7 @@ export function drawPuppet(c, who, s) {
   if (who.body === 'coat') { c.fillStyle = shade(col, -.4); c.fillRect(0, hipY - 78, PW, 34); c.fillStyle = '#e4b93c'; c.fillRect(cx - 24 + ox, hipY - 84, 48, 46); if (!s.back) for (let i = 0; i < 4; i++) for (const d of [-34, 34]) { c.beginPath(); c.arc(cx + d + ox, topY + 82 + i * 52, 9, 0, T); c.fillStyle = '#f0c84a'; c.fill(); stroke(c, 4); } c.beginPath(); c.moveTo(cx - 60 + ox, topY + 20); c.lineTo(cx + ox, topY + 70); c.lineTo(cx + 60 + ox, topY + 20); stroke(c, 9, col2); }
   if (who.body === 'saree') { c.beginPath(); c.moveTo(cx + bw * .7, topY); c.quadraticCurveTo(cx + 10, topY + 150, cx - bw * 1.1, topY + 210); c.lineTo(cx - bw * 1.1, topY + 300); c.quadraticCurveTo(cx + 40, topY + 230, cx + bw * 1.2, topY + 40); c.closePath(); c.fillStyle = shade(col, .18); c.fill(); stroke(c, 8, col2); c.fillStyle = col2; c.fillRect(0, bot - 48, PW, 22); for (let i = -4; i <= 4; i++) { c.beginPath(); c.moveTo(cx + i * 20, topY + 270); c.lineTo(cx + i * 36, bot); stroke(c, 4, 'rgba(0,0,0,.22)'); } }
   // soft cloth shade + a few pen hatches
-  const g = c.createLinearGradient(cx - bw * 1.1, 0, cx + bw * 1.15, 0); g.addColorStop(0, 'rgba(255,255,255,.14)'); g.addColorStop(.45, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(25,5,40,.42)'); c.fillStyle = g; c.fillRect(0, topY - 20, PW, 800);
+  const g = c.createLinearGradient(cx - bw * 1.1, 0, cx + bw * 1.15, 0); g.addColorStop(0, 'rgba(255,255,255,.14)'); g.addColorStop(.45, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(25,5,40,.1)'); c.fillStyle = g; c.fillRect(0, topY - 20, PW, 800);
   const g2 = c.createLinearGradient(0, topY + 20, 0, topY + 120); g2.addColorStop(0, 'rgba(25,5,40,.4)'); g2.addColorStop(1, 'rgba(25,5,40,0)'); c.fillStyle = g2; c.fillRect(0, topY, PW, 130);
   for (let i = 0; i < 7; i++) { c.beginPath(); c.moveTo(cx + bw * .62 + i * 9, topY + 190 + i * 22); c.lineTo(cx + bw * .82 + i * 9, topY + 150 + i * 22); stroke(c, 3, 'rgba(20,5,30,.28)'); }
   c.restore(); body(); stroke(c, 17);
@@ -85,7 +85,7 @@ export function drawPuppet(c, who, s) {
   const tilt = (s.tilt || 0) + Math.sin(t * 1.7 + (who.seed || 0)) * .015, hx = cx + turn * 14, hy = headY;
   c.save(); c.translate(hx, hy + HD); c.rotate(tilt); c.translate(-hx, -hy - HD);
   if (!s.back && (who.hair === 'long' || who.hair === 'bun')) { c.beginPath(); if (who.hair === 'bun') c.arc(hx - turn * 40, hy - HD - 20, 62, 0, T); else { c.moveTo(hx - HD - 14, hy - 40); c.quadraticCurveTo(hx - HD - 50, hy + 210, hx - 120, hy + 260); c.lineTo(hx + 120, hy + 260); c.quadraticCurveTo(hx + HD + 50, hy + 210, hx + HD + 14, hy - 40); } c.fillStyle = who.hairColor || '#2b1c1c'; c.fill(); stroke(c, 14); }
-  ball(c, hx, hy, HD, HD * .97, skin, 'rgba(95,85,125,.62)', 19);
+  ball(c, hx, hy, HD, HD * .97, skin, 'rgba(95,85,125,.12)', 19);
   if (s.back) { c.save(); c.beginPath(); c.arc(hx, hy, HD, 0, T); c.clip(); if (who.hair !== 'bald') { c.fillStyle = who.hairColor || '#2b1c1c'; c.fillRect(hx - HD, hy - HD, HD * 2, HD * 1.74); } c.restore(); c.beginPath(); c.arc(hx, hy, HD, 0, T); stroke(c, 19); }
   else { face(c, hx, hy, s, who, t, turn); }
   hair(c, hx, hy, who, turn, s.back);

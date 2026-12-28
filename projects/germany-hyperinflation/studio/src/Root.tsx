@@ -18,6 +18,7 @@ import {P3 as AP3, P3_TOTAL as AP3_TOTAL} from './alb/P3';
 import {P4 as AP4, P4_TOTAL as AP4_TOTAL} from './alb/P4';
 import {P5 as AP5, P5_TOTAL as AP5_TOTAL} from './alb/P5';
 import {P6 as AP6, P6_TOTAL as AP6_TOTAL} from './alb/P6';
+import {Mark, RailMap, RailLedger, RS_MAP, RS_LED} from './rail/Sample';
 export const Root = () => (<>
   <Composition id="Video" component={Video} durationInFrames={TOTAL} fps={30} width={1920} height={1080} />
   <Composition id="Preview" component={Video} durationInFrames={TOTAL} fps={30} width={960} height={540} />
@@ -38,4 +39,7 @@ export const Root = () => (<>
   <Composition id="AP4" component={AP4} durationInFrames={AP4_TOTAL} fps={30} width={1920} height={1080} />
   <Composition id="AP5" component={AP5} durationInFrames={AP5_TOTAL} fps={30} width={1920} height={1080} />
   <Composition id="AP6" component={AP6} durationInFrames={AP6_TOTAL} fps={30} width={1920} height={1080} />
+  <Composition id="Mark" component={Mark} durationInFrames={30} fps={30} width={1920} height={1080} />
+  <Composition id="RailMap" component={RailMap} durationInFrames={RS_MAP} fps={30} width={1920} height={1080} />
+  <Composition id="RailLedger" component={RailLedger} durationInFrames={RS_LED} fps={30} width={1920} height={1080} />
 </>);
