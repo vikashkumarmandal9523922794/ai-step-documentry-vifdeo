@@ -1,0 +1,1 @@
+{"name":"cartoon-video-code","private":true,"scripts":{"stills":"node render.js stills","video":"node render.js video"},"dependencies":{"playwright":"^1.50.0"}}
