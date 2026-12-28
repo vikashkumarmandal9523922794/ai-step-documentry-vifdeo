@@ -31,7 +31,7 @@ export const A = {
   show: (h, y = 1.0) => ({ p: [-.13, y, .33], dir: [.1, 1, .05], palm: [0, 0, 1], pose: .55, hold: h }), pinch: (x = -.1, y = .95, z = .36, h = 'pinch') => ({ p: [x, y, z], dir: [.3, .5, 1], palm: [.3, -.5, 0], pose: .55, hold: h }), folded: { p: [-.05, .72, .22], dir: [.8, .2, .2], palm: [0, .2, -1], pose: .4 }, foldedL: { p: [.05, .7, .23], dir: [-.8, .2, .2], palm: [0, .2, -1], pose: .4 },
 };
 // one hammer stroke: ph 0..1
-export const hammer = ph => { const u = ph < .55 ? ease(ph / .55) : 1 - Math.pow((ph - .55) / .2, 2), k = ph > .75 ? 0 : clamp(u), th = lerp(1.55, -.45, k); return { p: [-.1 - .12 * k, lerp(.62, 1.22, k), lerp(.36, .12, k)], dir: [-1, 0, 0], palm: [0, -Math.sin(th), Math.cos(th)], pose: .95, hold: 'hammer', pole: [-1, -.3, -.4] }; };
+export const hammer = (ph, h = [-.3, .6, .38, 1.72]) => { const u = ph < .55 ? ease(ph / .55) : 1 - Math.pow((ph - .55) / .2, 2), k = ph > .75 ? 0 : clamp(u), th = lerp(h[3], -.4, k); return { p: [lerp(h[0], -.58, clamp(k * 3)), lerp(h[1], 1.04, k), lerp(h[2], .16, k)], dir: [-1, 0, 0], palm: [0, -Math.sin(th), Math.cos(th)], pose: .95, hold: 'hammer', pole: [-1, -.3, -.4] }; };
 // a coin that stands on its edge and rolls
 export const rollCoin = (api, key, r, x, z, dx, dz, dist, y = 0) => { const o = api.get(key, () => { const g = new THREE.Group(), m = new THREE.Group(), b = api.bigCoin(r); m.rotation.x = Math.PI / 2; m.add(b); g.add(m); g.userData.b = b; g.userData.dyn = 1; return g; }); o.position.set(x, y + r + .006, z); o.rotation.y = Math.atan2(-dz, dx); o.userData.b.rotation.y = dist / r; return o; };
 // ---- drawing on the parchment (2048 x 1280) ----
