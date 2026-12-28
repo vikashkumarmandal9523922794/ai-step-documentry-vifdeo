@@ -1,7 +1,8 @@
 # याद रखने वाली बातें
-- **चुनी हुई स्क्रिप्ट: SCRIPT_FINAL_TIJORI.txt** (हुक 1, TIJORI अंदाज़)। Flow prompts: FLOW_PROMPTS_A.md
+- **चुनी हुई स्क्रिप्ट: VOICEOVER_LONG_AISTUDIO.txt** (हुक 1, TIJORI अंदाज़)। Flow prompts: FLOW_PROMPTS_A.md
 - विज़ुअल: सिर्फ़ कार्टून (बड़े सफ़ेद सिर, 3D दुनिया, पूरी स्क्रीन)। ब्लैकबोर्ड नहीं।
 - वीडियो पूरा बनकर अपलोड होने के बाद: यूज़र को thumbnail का पूरा, detailed, paste-ready prompt देना है, code block में।
 - vidIQ से 2-3 AI क्लिप (पहले क़ीमत बताकर हाँ लेनी है), बाकी AI क्लिप यूज़र Flow से बनाएगा।
 - आवाज़ यूज़र बनाएगा।
 - मूल स्रोत देखना बाकी: मैसी की गवाही, इंजनों की गिनती, तीसरे दर्जे के आँकड़े, भोर घाट की मौतें।
+- Title और thumbnail prompt: THUMBNAIL_PROMPT.md
