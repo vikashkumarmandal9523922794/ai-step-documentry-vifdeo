@@ -6,3 +6,6 @@
 - आवाज़ यूज़र बनाएगा।
 - जाँच (28 दिसंबर 2026): मैसी, इंजन, भोर घाट दूसरे स्रोतों से मेल खाते हैं; तीसरे दर्जे के 19/20 और 4/5 की पुष्टि नहीं हुई, VOICEOVER_LONG_AISTUDIO.txt में लाइन बदली (83,118 / 1,09,634 यात्री, Huddleston 1906)।
 - Title और thumbnail prompt: THUMBNAIL_PROMPT.md
+- अपडेट (28 दिसंबर 2026): "20 में से 19 यात्री" और "5 में से 4 हिस्सा कमाई" की पुष्टि Huddleston 1906, अध्याय XX से हो गई: https://gracesguide.co.uk/East_Indian_Railway:_1906_History_of_the_EIR_-_Chapter_XX
+- पूरी फ़िल्म: engine3d/film.js, आवाज़ का मिक्स: mix/film.py, आउटपुट out/ (git में नहीं)।
+- संगीत क्रेडिट (description में डालें): "Distant Tension" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0 License, http://creativecommons.org/licenses/by/4.0/
