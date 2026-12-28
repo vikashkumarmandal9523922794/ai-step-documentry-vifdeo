@@ -1,0 +1,6 @@
+export default { size: [1920, 1080], fps: 30, shots: [
+ { dur: 4, set: 'office', focus: [0, 1.5, -1.2], track: false, a: [.55, 1.5, 2.6, .05, 1.45, -1.2, 30], b: [.3, 1.48, 1.95, .05, 1.47, -1.2, 30], lamp: [.72, 1.17, -.7], lampI: 1.1, ap: .03, sr: 4.5, cast: [{ n: 'sahib', at: [0, 0, -1.25], up: { talk: 1 } }], lab: ['कंपनी का साहब, लंदन', 'काल्पनिक पात्र'] },
+ { dur: 4, set: 'office', anim: 'rain', focus: [-.2, .85, -.45], track: false, a: [-.75, 1.12, .6, -.2, .92, -.45, 32], b: [-.62, 1.05, .4, -.2, .9, -.45, 30], lamp: [.72, 1.17, -.7], lampI: 1.1, ap: .04, sr: 3, foc: 1.1, cast: [{ n: 'sahib', at: [0, 0, -1.25], up: { talk: 1 } }] },
+ { dur: 4, set: 'office', anim: 'scale', focus: [0, 1.15, -.45], track: false, foc: 1.45, a: [.5, 1.27, 1.15, -.15, 1.12, -.45, 34], b: [.28, 1.24, .95, -.15, 1.1, -.45, 34], lamp: [.72, 1.17, -.7], lampI: 1.1, ap: .035, sr: 3.5, cast: [{ n: 'sahib', at: [.12, 0, -1.25], up: { talk: 1 } }] },
+ { dur: 7, set: 'station', mood: 'morning', focus: [1, 1.6, -4.5], track: false, a: [6.4, 1.7, 2.6, .5, 1.9, -4.2, 38], b: [9.2, 3.6, 7.6, -.5, 2.0, -4.0, 44], ap: .012, sr: 16, dust: .05, sign: 'BORI BUNDER', train: lt => { const k = Math.min(1, lt / 4.2); return [-9 + 9 * (1 - Math.pow(1 - k, 2)), 1 - k]; } },
+] };
