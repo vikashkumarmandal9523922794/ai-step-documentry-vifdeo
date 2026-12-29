@@ -1,9 +1,16 @@
-Create a YouTube thumbnail, 16:9, 1920x1080.
-STYLE: realistic 3D animated film look. Cartoon proportions (large round heads, big glossy eyes), but real cloth weave, skin detail, metal and smoke. Cinematic, high contrast, sharp.
-LEFT (45%), in front: Govinda, a poor Indian farmer of the 1850s. Brown skin, thick black moustache, big bright red turban with fabric folds, off-white kurta, rust-brown open vest. Shocked wide eyes, mouth slightly open. He holds up a very long paper bill that unrolls to the bottom of the frame.
-RIGHT (45%): an 1853 steam locomotive coming straight at the viewer. Dark green body, black smokebox, tall black chimney, brass dome, red wheels and red front beam, one glowing headlamp. Thick smoke. Shiny gold coins pour out of the chimney and fall around the engine.
-BACKGROUND TOP RIGHT, small: a rich Victorian gentleman in a black top hat (fictional, not a real person) catching the coins in an open bag, smiling.
-LIGHT: dark teal evening sky, warm orange glow from the engine, bright rim light on the farmer.
-TEXT: only these words, spelled exactly: "WHO PAID?" Very bold, top left, yellow with a thick black outline. Small red tag below it: "1853"
-Keep the bottom right corner empty (video time goes there). Text must be readable on a phone.
-DO NOT: real people, politicians, flags, logos, watermark, extra text, extra fingers, blurry faces.
+YouTube thumbnail, 16:9 landscape, 1920x1080. Photorealistic, cinematic movie-poster look, like a real photograph shot on a 50mm lens.
+
+MAIN SUBJECT (left half, very close, chest up): a poor Indian farmer from the 1850s, about 50 years old, a fictional person. Thin, tired, sunburnt dark brown face, deep wrinkles, real skin pores, sweat and dust, grey stubble and a thick moustache. Worn faded red cotton turban, torn dusty off-white kurta. Wet, shocked eyes looking straight at the viewer, eyebrows raised, mouth slightly open.
+
+HUGE BILL: with both hands he holds up a very big old yellowed paper bill, almost as wide as his body, so long that it rolls down out of the bottom of the frame. On the paper, big and red, only this word: "बिल". Below it only faint unreadable ink lines and a red wax seal.
+
+TRAIN (right half, behind him): a black and dark green 1853 British steam locomotive with a tall chimney, red front beam and one glowing headlamp, coming straight at the viewer on the track, huge and powerful, thick smoke and steam. A few shiny gold coins fly out of the smoke.
+
+LIGHT AND COLOUR: dramatic sunset, orange glow behind the train, dark teal smoky sky, strong rim light on the farmer, high contrast, sharp face, slightly blurred background.
+
+TEXT (top, Hindi, spelled exactly, very bold, thick black outline):
+line 1, white: "भारत की पहली ट्रेन"
+line 2, much bigger, bright yellow: "बिल किसने भरा?"
+
+Text must not cover the face or the front of the train. Keep the bottom right corner empty. Easy to read on a phone.
+NO cartoon, NO 3D toy look, NO real famous person, NO politician, NO flag, NO logo, NO watermark, NO other text, NO extra fingers.
