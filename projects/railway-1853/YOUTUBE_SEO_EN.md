@@ -31,7 +31,7 @@ Free land. A guaranteed 5% return every year. And if the railway lost money, Ind
 - G. Huddleston, "History of the East Indian Railway" (1906)
 - Dave Donaldson, "Railroads of the Raj" (American Economic Review, 2018)
 
-⚠️ Govinda, Rukma, Sakharam, Mrs Hartley and the company sahib are fictional characters. The events and figures are based on history. People, faces and scenes are illustrations made with code. This video is for educational purposes only.
+⚠️ Govinda, Rukma, Sakharam, Mrs Hartley and the company sahib are fictional characters. The events and figures are based on history. People, faces and scenes are illustrations made with code. The thumbnail image is AI-generated. This video is for educational purposes only.
 
 💬 Were India's railways a British gift, or built with our own money? Comment "GIFT" or "OURS".
 
