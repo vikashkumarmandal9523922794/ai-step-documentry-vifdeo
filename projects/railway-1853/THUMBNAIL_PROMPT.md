@@ -1,11 +1,9 @@
-Title: भारत की पहली ट्रेन से किसने पैसा कमाया? | 1853 का छुपा सौदा
-
 Create a YouTube thumbnail, 16:9, 1920x1080.
-STYLE: flat 2D cartoon characters with big round white heads and thick black ink outlines, inside a painted 3D world. Cinematic, high contrast, clean and sharp.
-LEFT (45%): a poor Indian farmer of the 1850s, big white head, thin black moustache, faded red turban, patched cream dhoti-kurta. Shocked wide eyes, mouth slightly open, sweat drop. He holds up a very long paper bill that unrolls down to the bottom of the frame.
-RIGHT (45%): a huge black 1853 steam locomotive with brass details and a glowing headlamp, coming straight at the viewer. Thick smoke. Gold coins pour out of its chimney.
-BACKGROUND TOP RIGHT, small: a rich Victorian gentleman in a top hat (fictional, not a real person) catching the coins in an open bag, smiling.
-LIGHT: dark teal night sky, warm orange glow from the engine, bright rim light on the farmer.
-TEXT: only these Hindi words, spelled exactly: "बिल किसने भरा?" Very bold, two lines, top left, yellow with thick black outline. Small red tag below it: "1853"
+STYLE: realistic 3D animated film look. Cartoon proportions (large round heads, big glossy eyes), but real cloth weave, skin detail, metal and smoke. Cinematic, high contrast, sharp.
+LEFT (45%), in front: Govinda, a poor Indian farmer of the 1850s. Brown skin, thick black moustache, big bright red turban with fabric folds, off-white kurta, rust-brown open vest. Shocked wide eyes, mouth slightly open. He holds up a very long paper bill that unrolls to the bottom of the frame.
+RIGHT (45%): an 1853 steam locomotive coming straight at the viewer. Dark green body, black smokebox, tall black chimney, brass dome, red wheels and red front beam, one glowing headlamp. Thick smoke. Shiny gold coins pour out of the chimney and fall around the engine.
+BACKGROUND TOP RIGHT, small: a rich Victorian gentleman in a black top hat (fictional, not a real person) catching the coins in an open bag, smiling.
+LIGHT: dark teal evening sky, warm orange glow from the engine, bright rim light on the farmer.
+TEXT: only these words, spelled exactly: "WHO PAID?" Very bold, top left, yellow with a thick black outline. Small red tag below it: "1853"
 Keep the bottom right corner empty (video time goes there). Text must be readable on a phone.
 DO NOT: real people, politicians, flags, logos, watermark, extra text, extra fingers, blurry faces.
